@@ -1,133 +1,108 @@
-# Audiovisual Content Management System
+# Gestor de Contenido Audiovisual
 
-An object-oriented Java project focused on modeling audiovisual content and implementing relationships between classes using Object-Oriented Programming (OOP) principles.
+Aplicación de consola desarrollada en Java para registrar y consultar películas, series de televisión, documentales, actores e investigadores. Incluye persistencia CSV, una organización MVC, contratos de repositorio y pruebas unitarias con JUnit 5.
 
-This project extends an existing audiovisual content management system by introducing new subclasses, resource classes, and different types of relationships, including association, aggregation, and composition.
+## Requisitos
 
-## General Objective
+- JDK 11 o superior.
+- Maven 3.8 o superior para ejecutar las pruebas JUnit.
 
-To extend and improve an existing Java application by applying advanced Object-Oriented Programming concepts, particularly inheritance, association, aggregation, and composition, while developing a functional system that demonstrates how different classes interact with each other.
-
-## Specific Objectives
-
-- Implement inheritance through new subclasses of the abstract `AudiovisualContent` class.
-- Apply association, aggregation, and composition to represent relationships between objects.
-- Improve code organization, encapsulation, and reusability.
-- Develop a functional system capable of creating and manipulating different audiovisual content objects.
-- Implement end-to-end tests to verify the system's behavior and class relationships.
-- Manage the project using Git and GitHub.
-
-## Features Added
-
-### **Subclasses:**
-
-- Interview
-- LiveStream
-
-These classes extend the abstract `AudiovisualContent` class, inheriting its common attributes and behaviors while introducing their own specific characteristics and functionality.
-
-### **Resources:**
-
-- Actor (**Aggregation**)
-- Researcher (**Aggregation**)
-- Session (**Composition**)
-
-These classes represent additional resources associated with audiovisual content.
-
-- **Actor:** Represents actors associated with audiovisual productions.
-- **Researcher:** Represents researchers who participate in documentary productions.
-- **Session:** Represents sessions that belong to their corresponding audiovisual content.
-
-## Relationship Between Classes
-
-The project implements three types of relationships:
-
-- **Association:** A structural relationship between independent classes that interact with each other.
-- **Aggregation:** A weak whole-part relationship in which the contained objects can exist independently of the container.
-- **Composition:** A strong whole-part relationship in which the contained objects depend on the lifecycle of their owner.
-
-### UML Class Diagram
-
-![UML Class Diagram](./img/relation.png)
-
-The diagram illustrates the class structure, inheritance hierarchy, attributes, methods, and relationships implemented throughout the project.
-
-## Testing
-
-End-to-end (E2E) testing was incorporated to verify the system's behavior and ensure that the implemented class relationships work as expected.
-
-The tests aim to:
-
-- Verify object creation and manipulation.
-- Check the behavior of the audiovisual content classes.
-- Validate interactions between related objects.
-- Detect potential errors in the implemented logic.
-
-## Installation
-
-### Prerequisites
-
-- Java Development Kit (JDK 11 or later).
-- Git.
-
-### Clone the repository
+## Clonar el repositorio
 
 ```bash
 git clone https://github.com/4s3rn4m3/contenido_audiovisuales.git
+cd contenido_audiovisuales
 ```
 
-### Navigate to the source directory
+## Ejecutar la aplicación
+
+Con Maven:
 
 ```bash
-cd contenido_audiovisuales/src
+mvn clean compile
+java -cp target/classes main.Main
 ```
 
-### Run the application
+También se puede compilar directamente con el JDK:
 
 ```bash
-java main/Main.java
+mkdir -p build
+javac -encoding UTF-8 -d build $(find src -name '*.java')
+java -cp build main.Main
 ```
 
-## Project Structure
+El menú permite listar contenidos, registrar películas, series y documentales, administrar actores/investigadores, guardar y salir.
+
+## Ejecutar las pruebas
+
+```bash
+mvn test
+```
+
+Las pruebas JUnit 5 están en `test/tests/` y cubren el formato CSV, persistencia y recuperación de contenidos/recursos, relaciones, temporadas, archivos inexistentes y datos inválidos.
+
+## Estructura del proyecto
 
 ```text
 contenido_audiovisuales/
-│
 ├── src/
-│   ├── main/
-│   │   └── Main.java
-│   └── ...
-│
-├── img/
-│   └── relation.png
-│
-├── README.md
-└── .gitignore
+│   ├── main/Main.java
+│   ├── controller/AudiovisualController.java
+│   ├── view/AudiovisualView.java
+│   ├── model/
+│   │   ├── AudiovisualContent.java
+│   │   ├── resource/ (Actor, Researcher, Season, Place, ...)
+│   │   └── typecontent/ (Movie, Serie, Documentary, ...)
+│   └── repository/ (interfaces e implementaciones CSV)
+├── test/tests/ (pruebas JUnit 5)
+├── data/ (CSV creados al guardar)
+├── docs/ (diagrama UML y arquitectura)
+├── pom.xml
+└── README.md
 ```
 
-## Technologies Used
+## Manejo de archivos CSV
 
-- **Java:** Main programming language.
-- **Object-Oriented Programming:** Inheritance, encapsulation, abstraction, and class relationships.
-- **UML:** Class diagram modeling.
-- **Git:** Version control.
-- **GitHub:** Repository management and project collaboration.
+La aplicación crea la carpeta `data/` automáticamente al guardar. Los archivos principales son:
 
-## References
+| Archivo | Contenido |
+|---|---|
+| `contenidos.csv` | Datos generales y tipo de contenido |
+| `actores.csv` | Catálogo de actores |
+| `investigadores.csv` | Catálogo de investigadores |
+| `contenido_actores.csv` | Actores relacionados con películas/series |
+| `contenido_investigadores.csv` | Investigadores relacionados con documentales |
+| `temporadas.csv` | Temporadas y episodios de cada serie |
+| `sesiones_visualizacion.csv` | Sesiones de visualización de transmisiones |
 
-- [Secure Unique ID Generation in Java](https://www.javathinking.com/blog/how-to-generate-unique-id-in-java-integer/#3-method-1-cryptographically-secure-random-integers-securerandom)
-- [Abstract Classes in Java](https://www.ciberaula.com/cursos/java/clases_abstractas.php#que-son)
-- [Relationships Between Classes – GeeksforGeeks](https://www.geeksforgeeks.org/relationships-between-classes-in-java/)
+Los datos se guardan en UTF-8. El lector detecta filas con columnas incorrectas y comunica errores de conversión en vez de ocultarlos.
 
----
+## Arquitectura y principios de diseño
 
-## Academic Context
+El proyecto aplica MVC: `model/` contiene las entidades de negocio, `view/` presenta e ingresa información por consola y `controller/` coordina ambas capas. Los repositorios se definen mediante interfaces para evitar acoplar el controlador a CSV.
 
-- **Institution:** Universidad Politécnica Salesiana
-- **Subject:** Object-Oriented Programming
-- **Unit:** Unit 2 – Relationships Between Classes
-- **Assignment:** Task #1 – Audiovisual Content Expansion
+- **SRP**: cada clase de vista, controlador, persistencia y formato tiene una función delimitada.
+- **OCP**: las implementaciones de repositorio pueden ampliarse o reemplazarse mediante las interfaces.
+- **LSP**: las subclases concretas pueden utilizarse como `AudiovisualContent`.
+- **ISP**: se separan los contratos del catálogo audiovisual y de recursos.
+- **DIP**: el controlador recibe las abstracciones de persistencia mediante el constructor.
 
-**Author:** 4s3rn4m3
+## Diagrama de clases
 
-**Repository:** [contenido_audiovisuales](https://github.com/4s3rn4m3/contenido_audiovisuales)
+![Diagrama UML](docs/diagrama_clases.png)
+
+El fuente editable del diagrama está en `docs/diagrama_clases.dot`; la explicación de la arquitectura está en `docs/arquitectura.md`.
+
+## Cambios incluidos en la Unidad 4
+
+1. **Archivos**: lectura y escritura CSV de contenidos, actores, investigadores, temporadas y sesiones asociadas.
+2. **Código limpio**: métodos de persistencia y presentación separados, utilidades CSV reutilizables, copias defensivas de listas en las entidades principales y nombres de métodos más claros en las clases refactorizadas.
+3. **SOLID**: responsabilidades separadas y dependencia de contratos para persistencia.
+4. **MVC**: menú y representación por consola en la vista, coordinación en el controlador y clases de dominio en el modelo.
+5. **JUnit**: pruebas de serialización, persistencia, relaciones, temporadas y errores de entrada.
+
+## Repositorio remoto
+
+Repositorio de trabajo: https://github.com/4s3rn4m3/contenido_audiovisuales
+
+Después de revisar los cambios localmente, publicar esta versión con `git add`, `git commit` y `git push` desde una terminal autenticada.

@@ -23,8 +23,19 @@ public class LiveStream extends AudiovisualContent {
     this.publishSponsor = publishSponsor;
   }
 
+  public LiveStream(int id, String title, String description, String dateRelease, int duration,
+      Language language, List<ViewerSession> viewers, boolean publishSponsor, String tag) {
+    super(id, title, description, dateRelease, duration, language, tag);
+    this.viewers = viewers;
+    this.publishSponsor = publishSponsor;
+  }
+
   public boolean getIsPublishSponsor() {
     return this.publishSponsor;
+  }
+
+  public List<ViewerSession> getViewerList() {
+    return this.viewers;
   }
 
   public void setPublishSponsor(boolean publishSponsor) {
@@ -39,24 +50,4 @@ public class LiveStream extends AudiovisualContent {
     return this.viewers.size();
   }
 
-  public void detailsViewer() {
-    for (ViewerSession viewer : viewers) {
-      System.out.println(viewer.getSession());
-    }
-  }
-
-  public void showInfo() {
-    System.out.println("\n[+] Live Stream DESCRIPTION:\n");
-    System.out.println("- Id: " + this.getId());
-    System.out.println("- Title: " + this.getTitle());
-    System.out.println("- Description: " + this.getDescription());
-    System.out.println("- Date Release: " + this.getDateRelease());
-    System.out.println("- Duration: " + this.getDuration());
-    System.out.println("- Language: " + this.getLanguage());
-    System.out.println("- Sposored : " + this.getIsPublishSponsor());
-    System.out.println("- Topic: " + this.getTag());
-    System.out.println("- Viewers: " + this.getViewers());
-    System.out.println("- Details for each viewers: \n");
-    this.detailsViewer();
-  }
 }

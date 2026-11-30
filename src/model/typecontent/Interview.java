@@ -25,6 +25,14 @@ public class Interview extends AudiovisualContent {
     this.place = place;
   }
 
+  public Interview(int id, String title, String description, String dateRelease, int duration,
+      Language language, Place place, String tag, String host, String guesst) {
+    super(id, title, description, dateRelease, duration, language, tag);
+    this.host = host;
+    this.guesst = guesst;
+    this.place = place;
+  }
+
   public String getHost() {
     return this.host;
   }
@@ -41,18 +49,8 @@ public class Interview extends AudiovisualContent {
     this.guesst = guesst;
   }
 
-  public void showInfo() {
-    System.out.println("\n[+] INTERVIEW DESCRIPTION:\n");
-    System.out.println("- Id: " + this.getId());
-    System.out.println("- Title: " + this.getTitle());
-    System.out.println("- Description: " + this.getDescription());
-    System.out.println("- Date Release: " + this.getDateRelease());
-    System.out.println("- Duration: " + this.getDuration());
-    System.out.println("- Language: " + this.getLanguage());
-    System.out.println("- Topic: " + this.getTag());
-    System.out.println("- Host: " + this.getHost());
-    System.out.println("- Guesst : " + this.getGuesst());
-    System.out.println("- Place: " + this.place.getDirection());
-    System.out.println("- City: " + this.place.getCity());
+  public Place getPlace() {
+    return this.place;
   }
+
 }

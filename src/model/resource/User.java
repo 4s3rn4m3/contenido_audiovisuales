@@ -1,6 +1,7 @@
 package model.resource;
 
 public class User {
+
   private String email;
 
   public User(String email) {
@@ -8,6 +9,6 @@ public class User {
   }
 
   public String getEmail() {
-    return this.email;
+    return email;
   }
 }

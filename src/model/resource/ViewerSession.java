@@ -12,6 +12,15 @@ public class ViewerSession {
     this.user = null;
   }
 
+  public ViewerSession(int viewerId, String device, String location, User user, String browser) {
+
+    this.viewerId = viewerId;
+    this.device = device;
+    this.location = location;
+    this.user = user;
+    this.browser = browser;
+  }
+
   public ViewerSession(String device, String location, User user, String browser) {
     this.createSession(device, location, browser);
     this.user = user;
@@ -30,6 +39,22 @@ public class ViewerSession {
 
   public int getViewerId() {
     return this.viewerId;
+  }
+
+  public String getDevice() {
+    return device;
+  }
+
+  public String getLocation() {
+    return location;
+  }
+
+  public String getBrowser() {
+    return browser;
+  }
+
+  public User getUser() {
+    return user;
   }
 
   public String getSession() {
