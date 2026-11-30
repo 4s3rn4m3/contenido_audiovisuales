@@ -12,4 +12,12 @@ public class Session {
   public String getStats() {
     return "Sessions: " + this.numSession + " EP: " + this.numEp + " \n";
   }
+
+  public int getNumSession() {
+    return numSession;
+  }
+
+  public int getNumEp() {
+    return numEp;
+  }
 }

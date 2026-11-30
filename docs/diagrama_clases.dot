@@ -1,0 +1,51 @@
+digraph AudiovisualSystem {
+  graph [rankdir=TB, bgcolor="white", pad="0.25", nodesep="0.45", ranksep="0.65", splines=ortho,
+         fontname="DejaVu Sans", label="DIAGRAMA DE CLASES - GESTOR DE CONTENIDO AUDIOVISUAL", labelloc=t, fontsize=18];
+  node [shape=record, style="rounded,filled", fillcolor="#F7FAFC", color="#334455", fontname="DejaVu Sans", fontsize=9, margin="0.10,0.06"];
+  edge [color="#475569", fontname="DejaVu Sans", fontsize=8, arrowsize=0.8];
+
+  AudiovisualContent [label="{ABSTRACT AudiovisualContent|id: int\ltitle: String\ldescription: String\ldateRelease: String\lduration: int\llanguage: Language\ltag: String|+ getters\l+ showInfo()\l}", fillcolor="#DCEBFA"];
+  Movie [label="{Movie|studio: String\lactors: List Actor|+ addActor()\l+ removeActor()\l}"];
+  Serie [label="{Serie|actors: List Actor\lseasons: List Season|+ addActor()\l+ getSeasons()\l}"];
+  Documentary [label="{Documentary|topic: String\lresearchers: List Researcher|+ addResearch()\l}"];
+  Interview [label="{Interview|host: String\lguest: String\lplace: Place|+ getters/setters\l}"];
+  LiveStream [label="{LiveStream|publishSponsor: boolean\lviewers: List ViewerSession|+ addViewer()\l}"];
+  Actor [label="{Actor|id: int\lname: String\lage: int\loscarWinner: boolean\lmoviesWorked: int|+ getCv()\l}"];
+  Researcher [label="{Researcher|id: int\lname: String|+ getters\l}"];
+  Season [label="{Season|number: int\lepisodeCount: int\ltitle: String|+ getters\l}"];
+  Place [label="{Place|id: int\ldirection: String\lcity: CITY|+ getters\l}"];
+  ViewerSession [label="{ViewerSession|viewerId: int\ldevice: String\llocation: String\lbrowser: String\luser: User|+ isRegistered()\l}"];
+  User [label="{User|email: String|+ getEmail()\l}"];
+
+  AudiovisualRepository [label="{INTERFACE AudiovisualRepository|+ saveAll()\l+ loadAll()\l+ findAll()\l}", fillcolor="#E4F4E8"];
+  CsvAudiovisualRepository [label="{CsvAudiovisualRepository|directory: Path\lcsvFile: CsvFile|+ saveAll()\l+ loadAll()\l}"];
+  ResourceRepository [label="{INTERFACE ResourceRepository|+ saveActors() / loadActors()\l+ saveResearchers() / loadResearchers()\l}", fillcolor="#E4F4E8"];
+  CsvResourceRepository [label="{CsvResourceRepository|directory: Path\lcsvFile: CsvFile|+ save/load resources\l}"];
+  CsvFile [label="{CsvFile|+ read(Path)\l+ write(Path, rows)\l}"];
+  CsvUtils [label="{CsvUtils|+ escape()\l+ parseLine()\l+ toCsvRow()\l}"];
+  AudiovisualView [label="{AudiovisualView|scanner: Scanner|+ showMenu()\l+ showContents()\l+ readText()/readInt()\l}", fillcolor="#FFF1D6"];
+  AudiovisualController [label="{AudiovisualController|contents: List\lactors: List\lresearchers: List|+ run()\l+ create content/resources\l+ saveData()\l}", fillcolor="#FFF1D6"];
+  Main [label="{Main|+ main(args)\l}", fillcolor="#FFF1D6"];
+
+  Movie -> AudiovisualContent [arrowhead=empty];
+  Serie -> AudiovisualContent [arrowhead=empty];
+  Documentary -> AudiovisualContent [arrowhead=empty];
+  Interview -> AudiovisualContent [arrowhead=empty];
+  LiveStream -> AudiovisualContent [arrowhead=empty];
+  Movie -> Actor [label="0..*", arrowhead=odiamond];
+  Serie -> Actor [label="0..*", arrowhead=odiamond];
+  Documentary -> Researcher [label="0..*", arrowhead=odiamond];
+  Serie -> Season [label="1..*", arrowhead=diamond];
+  Interview -> Place [arrowhead=odiamond];
+  LiveStream -> ViewerSession [label="0..*", arrowhead=diamond];
+  ViewerSession -> User [arrowhead=odiamond];
+  CsvAudiovisualRepository -> AudiovisualRepository [arrowhead=empty, style=dashed];
+  CsvResourceRepository -> ResourceRepository [arrowhead=empty, style=dashed];
+  CsvAudiovisualRepository -> CsvFile [arrowhead=odiamond];
+  CsvResourceRepository -> CsvFile [arrowhead=odiamond];
+  CsvFile -> CsvUtils [style=dashed, label="uses"];
+  AudiovisualController -> AudiovisualRepository [arrowhead=vee, label="uses"];
+  AudiovisualController -> ResourceRepository [arrowhead=vee, label="uses"];
+  AudiovisualController -> AudiovisualView [arrowhead=vee, label="uses"];
+  Main -> AudiovisualController [arrowhead=vee, label="creates"];
+}

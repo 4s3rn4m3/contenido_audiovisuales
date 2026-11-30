@@ -1,0 +1,4 @@
+tests/CsvResourceRepositoryTest.class
+tests/CsvAudiovisualRepositoryTest.class
+tests/DomainModelTest.class
+tests/CsvUtilsTest.class

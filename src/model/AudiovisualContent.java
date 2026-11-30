@@ -3,6 +3,7 @@ package model;
 import model.utils.*;
 
 public abstract class AudiovisualContent {
+
   private String title, description;
   private int duration, id;
   private Language language;
@@ -16,7 +17,26 @@ public abstract class AudiovisualContent {
       int duration,
       Language language,
       String tag) {
+
     this.id = GenerateId.generatePositiveNonGuessableInt();
+    this.title = title;
+    this.description = description;
+    this.dateRelease = dateRelease;
+    this.duration = duration;
+    this.language = language;
+    this.tag = tag;
+  }
+
+  protected AudiovisualContent(
+      int id,
+      String title,
+      String description,
+      String dateRelease,
+      int duration,
+      Language language,
+      String tag) {
+
+    this.id = id;
     this.title = title;
     this.description = description;
     this.dateRelease = dateRelease;
@@ -53,5 +73,4 @@ public abstract class AudiovisualContent {
     return this.tag;
   }
 
-  public abstract void showInfo();
 }
